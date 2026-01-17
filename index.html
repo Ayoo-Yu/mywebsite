@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #2c2c2c; /* 深灰色背景 */
+            color: #ffffff; /* 白色文字 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        /* 主要内容容器 */
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 40px 20px;
+        }
+        
+        /* 大标题样式 */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* 自我介绍文本 */
+        .intro {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: #d0d0d0;
+        }
+        
+        /* 联系按钮样式 */
+        .contact-btn {
+            display: inline-block;
+            background-color: #4a4a4a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: 2px solid #5a5a5a;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 按钮悬停效果 */
+        .contact-btn:hover {
+            background-color: #5a5a5a;
+            border-color: #6a6a6a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .intro {
+                font-size: 1.1rem;
+            }
+            
+            .contact-btn {
+                padding: 12px 28px;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .intro {
+                font-size: 1rem;
+            }
+        }
+        
+        /* 底部装饰线 */
+        .footer-line {
+            margin-top: 60px;
+            height: 1px;
+            width: 100px;
+            background-color: #5a5a5a;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>你好，世界</h1>
+        
+        <p class="intro">
+            我是一名热衷于创造简洁而优雅解决方案的开发者。我相信好的设计应该是直观的，代码应该是高效的，技术应该服务于人。在这个复杂的世界里，我专注于用简单的方式解决问题。
+        </p>
+        
+        <a href="#" class="contact-btn">联系我</a>
+        
+        <div class="footer-line"></div>
+    </div>
+
+    <script>
+        // 简单的按钮交互效果
+        document.querySelector('.contact-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // 创建联系信息弹窗
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background-color: #3a3a3a;
+                    padding: 30px;
+                    border-radius: 10px;
+                    max-width: 500px;
+                    width: 90%;
+                    text-align: center;
+                    border: 1px solid #5a5a5a;
+                ">
+                    <h2 style="margin-bottom: 20px; color: #ffffff;">联系信息</h2>
+                    <p style="margin-bottom: 20px; color: #d0d0d0;">你可以通过以下方式联系我：</p>
+                    <p style="margin-bottom: 10px; color: #e0e0e0;">📧 邮箱：hello@example.com</p>
+                    <p style="margin-bottom: 20px; color: #e0e0e0;">📱 电话：+86 138 0000 0000</p>
+                    <button id="closeModal" style="
+                        background-color: #5a5a5a;
+                        color: white;
+                        border: none;
+                        padding: 10px 25px;
+                        border-radius: 5px;
+                        cursor: pointer;
+                        font-size: 1rem;
+                        transition: background-color 0.3s;
+                    ">关闭</button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // 关闭弹窗
+            document.getElementById('closeModal').addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+            
+            // 点击弹窗外部也可以关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
